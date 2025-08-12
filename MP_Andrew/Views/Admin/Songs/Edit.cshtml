@@ -1,0 +1,57 @@
+﻿@model MP_Andrew.Models.SongModel
+
+@{
+    ViewBag.Title = "Edit Song";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-white">
+                    <h4 class="mb-0">Edit Song</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Songs_Edit" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="SongId" />
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                        <div class="mb-3">
+                            <label asp-for="Title" class="form-label">Song Title</label>
+                            <input asp-for="Title" class="form-control" placeholder="Enter title" />
+                            <span asp-validation-for="Title" class="text-danger"></span>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Release</label>
+                            <select asp-for="ReleaseId" asp-items="ViewBag.Releases" class="form-select"></select>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Uploaded by User</label>
+                            <select asp-for="UploadedByUserId" asp-items="ViewBag.Users" class="form-select"></select>
+                        </div>
+                        @if (!string.IsNullOrEmpty(Model.FilePath) && !Model.FilePath.EndsWith("no_audio.mp3"))
+                        {
+                            <div class="mb-3">
+                                <p>Current audio file:</p>
+                                <audio controls style="width: 100%; max-width:300px;">
+                                    <source src="~/@Model.FilePath" type="audio/mpeg" />
+                                    Your browser does not support the audio element.
+                                </audio>
+                            </div>
+                        }
+                        <div class="mb-3">
+                            <label class="form-label">New audio file (optional)</label>
+                            <input type="file" name="audioFile" class="form-control" />
+                        </div>
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Save</button>
+                        </div>
+                        <div class="mt-2">
+                            <a asp-action="Songs_Index" class="btn btn-secondary w-100">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

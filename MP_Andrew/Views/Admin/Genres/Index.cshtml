@@ -1,0 +1,40 @@
+﻿@model IEnumerable<MP_Andrew.Models.GenreModel>
+
+@{
+    ViewBag.Title = "Список жанров";
+}
+
+@{
+    ViewBag.Title = "Genre List";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Genres</h2>
+    <div class="mb-3">
+        <a asp-action="Genres_Create" class="btn btn-primary">Create New Genre</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Genre ID</th>
+                    <th>Genre Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var genre in Model)
+                {
+                    <tr>
+                        <td>@genre.GenreId</td>
+                        <td>@genre.GenreName</td>
+                        <td>
+                            <a asp-action="Genres_Edit" asp-route-id="@genre.GenreId" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Genres_Delete" asp-route-id="@genre.GenreId" class="btn btn-sm btn-danger ms-1">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,37 @@
+﻿@model IEnumerable<MP_Andrew.Models.UserModel>
+
+@{
+    ViewBag.Title = "User List";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Users</h2>
+    <div class="mb-3">
+        <a asp-action="Users_Create" class="btn btn-primary">Create New User</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Nickname</th>
+                    <th>Role</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    <tr>
+                        <td>@u.UserId</td>
+                        <td>@u.UserNickname</td>
+                        <td>@u.Role?.RoleTitle</td>
+                        <td>
+                            <a asp-action="Users_Delete" asp-route-id="@u.UserId" class="btn btn-sm btn-danger ms-1">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

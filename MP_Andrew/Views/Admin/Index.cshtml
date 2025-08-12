@@ -1,0 +1,83 @@
+﻿@model List<MP_Andrew.Models.UserModel>
+@{
+    ViewData["Title"] = "Admin Panel";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">Admin Panel</h2>
+    <div class="row">
+        <div class="col-md-3 mb-4">
+            <div class="list-group">
+                <a asp-action="Releases_Index" class="list-group-item list-group-item-action">Releases</a>
+                <a asp-action="Performers_Index" class="list-group-item list-group-item-action">Performers</a>
+                <a asp-action="Comments_Index" class="list-group-item list-group-item-action">Comments</a>
+                <a asp-action="Genres_Index" class="list-group-item list-group-item-action">Genres</a>
+                <a asp-action="Roles_Index" class="list-group-item list-group-item-action">Roles</a>
+                <a asp-action="Songs_Index" class="list-group-item list-group-item-action">Songs</a>
+                <a asp-action="Users_Index" class="list-group-item list-group-item-action">Users</a>
+            </div>
+        </div>
+
+        <div class="col-md-9">
+            <div class="card mb-4">
+                <div class="card-header bg-info text-white">
+                    <h4 class="mb-0">General Statistics</h4>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center">
+                        <div class="col">
+                            <h5>@ViewBag.ReleasesCount</h5>
+                            <p class="mb-0">Releases</p>
+                        </div>
+                        <div class="col">
+                            <h5>@ViewBag.SongsCount</h5>
+                            <p class="mb-0">Songs</p>
+                        </div>
+                        <div class="col">
+                            <h5>@ViewBag.PerformersCount</h5>
+                            <p class="mb-0">Performers</p>
+                        </div>
+                        <div class="col">
+                            <h5>@ViewBag.GenresCount</h5>
+                            <p class="mb-0">Genres</p>
+                        </div>
+                        <div class="col">
+                            <h5>@ViewBag.UsersCount</h5>
+                            <p class="mb-0">Users</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <hr />
+            <h4>User List (Example)</h4>
+            @if (Model != null && Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>UserID</th>
+                                <th>Nickname</th>
+                                <th>Role</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in Model)
+                            {
+                                <tr>
+                                    <td>@user.UserId</td>
+                                    <td>@user.UserNickname</td>
+                                    <td>@user.Role?.RoleTitle</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No users found.</p>
+            }
+        </div>
+    </div>
+</div>

@@ -1,0 +1,40 @@
+﻿@model IEnumerable<MP_Andrew.Models.ReleaseModel>
+
+@{
+    ViewBag.Title = "Releases List";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Releases</h2>
+    <div class="mb-3">
+        <a asp-action="Releases_Create" class="btn btn-primary">Create New Release</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Title</th>
+                    <th>Performer</th>
+                    <th>Genre</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var rel in Model)
+                {
+                    <tr>
+                        <td>@rel.ReleaseId</td>
+                        <td>@rel.ReleaseTitle</td>
+                        <td>@rel.Performer?.FullName</td>
+                        <td>@rel.Genre?.GenreName</td>
+                        <td>
+                            <a asp-action="Releases_Edit" asp-route-id="@rel.ReleaseId" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Releases_Delete" asp-route-id="@rel.ReleaseId" class="btn btn-sm btn-danger ms-1">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

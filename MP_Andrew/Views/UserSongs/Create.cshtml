@@ -1,0 +1,33 @@
+﻿@model MP_Andrew.Models.SongModel
+
+@{
+    ViewData["Title"] = "Upload New Song";
+}
+
+<h2>Upload New Song</h2>
+
+<form asp-action="User_Songs_Create" method="post" enctype="multipart/form-data">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label asp-for="Title" class="form-label">Song Title</label>
+        <input asp-for="Title" class="form-control" placeholder="Enter the title" />
+        <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ReleaseId" class="form-label">Release (genre is determined by release)</label>
+        <select asp-for="ReleaseId" asp-items="ViewBag.Releases" class="form-select">
+            <option value="">-- Select a release --</option>
+        </select>
+        <span asp-validation-for="ReleaseId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="AudioFile" class="form-label">Audio File</label>
+        <input asp-for="AudioFile" type="file" class="form-control" />
+        <span asp-validation-for="AudioFile" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Upload</button>
+</form>

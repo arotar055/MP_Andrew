@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MP_Andrew.Models.PerformerModel>
+
+@{
+    ViewBag.Title = "Performer List";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Performers</h2>
+    <div class="mb-3">
+        <a asp-action="Performers_Create" class="btn btn-primary">Create New Performer</a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>Performer ID</th>
+                    <th>Last Name</th>
+                    <th>First Name</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var perf in Model)
+                {
+                    <tr>
+                        <td>@perf.PerformerId</td>
+                        <td>@perf.LastName</td>
+                        <td>@perf.FirstName</td>
+                        <td>
+                            <a asp-action="Performers_Edit" asp-route-id="@perf.PerformerId" class="btn btn-sm btn-warning">Edit</a>
+                            <a asp-action="Performers_Delete" asp-route-id="@perf.PerformerId" class="btn btn-sm btn-danger ms-1">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

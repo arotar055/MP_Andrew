@@ -1,0 +1,40 @@
+﻿@model MP_Andrew.Models.GenreModel
+
+@{
+    ViewBag.Title = "Создать жанр";
+}
+
+@{
+    ViewBag.Title = "Create Genre";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create Genre</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Genres_Create" method="post">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="form-group mb-3">
+                            <label asp-for="GenreName" class="form-label">Genre Name</label>
+                            <input asp-for="GenreName" class="form-control" placeholder="Enter genre name" />
+                            <span asp-validation-for="GenreName" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Create</button>
+                        </div>
+                        <div class="mt-2">
+                            <a asp-action="Genres_Index" class="btn btn-secondary w-100">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

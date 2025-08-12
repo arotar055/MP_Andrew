@@ -1,0 +1,66 @@
+﻿@model MP_Andrew.Models.ReleaseModel
+
+@{
+    ViewBag.Title = "Create Release";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">Create Release</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Releases_Create" method="post" enctype="multipart/form-data">
+                        @Html.AntiForgeryToken()
+                        <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReleaseTitle" class="form-label"></label>
+                            <input asp-for="ReleaseTitle" class="form-control" placeholder="Enter title" />
+                            <span asp-validation-for="ReleaseTitle" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="PerformerId" class="form-label"></label>
+                            <select asp-for="PerformerId" asp-items="ViewBag.Performers" class="form-select"></select>
+                            <span asp-validation-for="PerformerId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="GenreId" class="form-label"></label>
+                            <select asp-for="GenreId" asp-items="ViewBag.Genres" class="form-select"></select>
+                            <span asp-validation-for="GenreId" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" placeholder="Enter description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ReleaseDate" class="form-label"></label>
+                            <input asp-for="ReleaseDate" type="date" class="form-control" />
+                            <span asp-validation-for="ReleaseDate" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CoverFile" class="form-label">Cover (required)</label>
+                            <input asp-for="CoverFile" type="file" class="form-control" />
+                            <span asp-validation-for="CoverFile" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary">Create</button>
+                        </div>
+                        <div class="mt-2">
+                            <a asp-action="Releases_Index" class="btn btn-secondary w-100">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

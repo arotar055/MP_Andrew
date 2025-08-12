@@ -1,0 +1,132 @@
+﻿@model MP_Andrew.Models.ReleaseModel
+
+@{
+    ViewBag.Title = "Release Details";
+    int currentSongPage = ViewBag.SongCurrentPage != null ? (int)ViewBag.SongCurrentPage : 1;
+    int totalSongPages = ViewBag.SongTotalPages != null ? (int)ViewBag.SongTotalPages : 1;
+    int pageSize = ViewBag.PageSize != null ? (int)ViewBag.PageSize : 5;
+}
+
+<h2>@Model.ReleaseTitle</h2>
+<div class="row mb-3">
+    <div class="col-md-4">
+        <img src="~/@Model.CoverImagePath" alt="@Model.ReleaseTitle" class="img-fluid" />
+    </div>
+    <div class="col-md-8">
+        <h4>Description</h4>
+        <p>@Model.Description</p>
+        <p><strong>Performer:</strong> @Model.Performer?.FullName</p>
+        <p><strong>Genre:</strong> @Model.Genre?.GenreName</p>
+        <p><strong>Release Date:</strong> @Model.ReleaseDate?.ToString("yyyy-MM-dd")</p>
+    </div>
+</div>
+
+@if (Model.Songs != null && Model.Songs.Any())
+{
+    <h4>Song List</h4>
+    <div class="list-group">
+        @foreach (var song in Model.Songs)
+        {
+            <div class="list-group-item mb-2">
+                <h5>@song.Title</h5>
+                <audio controls style="width: 100%; max-width:600px;">
+                    <source src="~/@song.FilePath" type="audio/mpeg" />
+                    Your browser does not support the audio element.
+                </audio>
+                <br />
+                <a asp-controller="Track"
+                   asp-action="Download"
+                   asp-route-file="@song.FilePath"
+                   class="btn btn-sm btn-outline-primary mt-2">
+                    Download
+                </a>
+            </div>
+        }
+    </div>
+
+    <div class="mt-3 text-center">
+        <paging current-page="@currentSongPage"
+                total-pages="@totalSongPages"
+                page-size="@pageSize"
+                sort-order=""
+                filter-genre-id="@((int?)null)"
+                filter-performer-id="@((int?)null)"
+                base-url="/Track/Details?id=@Model.ReleaseId">
+        </paging>
+    </div>
+}
+else
+{
+    <p>No songs available yet.</p>
+}
+
+@if (ViewBag.UserId != null)
+{
+    <a asp-controller="UserSongs" asp-action="User_Songs_Create" class="btn btn-primary mt-3">
+        Upload your song
+    </a>
+}
+
+<h4 class="mt-4">Comments</h4>
+@if (ViewBag.Comments != null && ((List<MP_Andrew.Models.CommentModel>)ViewBag.Comments).Any())
+{
+    <ul class="list-group">
+        @foreach (var comment in (List<MP_Andrew.Models.CommentModel>)ViewBag.Comments)
+        {
+            <li class="list-group-item">
+                <strong>@(comment.User?.UserNickname ?? "Guest")</strong>
+                (@comment.CommentDate.ToString("yyyy-MM-dd HH:mm")):
+                <br />
+                @comment.CommentText
+                <br />
+                <em>Song: @comment.Song?.Title</em>
+            </li>
+        }
+    </ul>
+}
+else
+{
+    <p><em>No comments found. Be the first!</em></p>
+}
+
+@if (Model.Songs != null && Model.Songs.Any())
+{
+    if (ViewBag.UserId != null)
+    {
+        <h4>Leave a Comment</h4>
+        <form asp-action="AddComment" asp-controller="Track" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="id" value="@Model.ReleaseId" />
+
+            <div class="mb-2">
+                <label for="song_id">Select a song:</label>
+                <select id="song_id" name="song_id" class="form-select">
+                    <option value="">-- Select --</option>
+                    @foreach (var s in Model.Songs)
+                    {
+                        <option value="@s.SongId">@s.Title</option>
+                    }
+                </select>
+                <span class="text-danger">@Html.ValidationMessage("song_id")</span>
+            </div>
+
+            <div class="mb-2">
+                <label for="comment_text">Comment text:</label>
+                <textarea id="comment_text" name="comment_text" class="form-control" rows="3"></textarea>
+                <span class="text-danger">@Html.ValidationMessage("comment_text")</span>
+            </div>
+
+            <button type="submit" class="btn btn-primary mt-2">Add Comment</button>
+        </form>
+
+    }
+    else
+    {
+        <p>
+            <em>
+                To leave a comment,
+                <a asp-controller="Account" asp-action="Login">log in</a>.
+            </em>
+        </p>
+    }
+}

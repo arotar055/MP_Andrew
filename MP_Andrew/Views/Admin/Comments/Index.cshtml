@@ -1,0 +1,38 @@
+﻿@model IEnumerable<MP_Andrew.Models.CommentModel>
+
+@{
+    ViewBag.Title = "Список комментариев";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Comments</h2>
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Song</th>
+                    <th>User</th>
+                    <th>Text</th>
+                    <th>Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var comment in Model)
+                {
+                    <tr>
+                        <td>@comment.CommentId</td>
+                        <td>@comment.Song?.Title</td>
+                        <td>@comment.User?.UserNickname</td>
+                        <td>@comment.CommentText</td>
+                        <td>@comment.CommentDate.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>
+                            <a asp-action="Comments_Delete" asp-route-id="@comment.CommentId" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

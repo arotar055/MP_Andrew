@@ -1,0 +1,36 @@
+﻿@model MP_Andrew.Models.GenreModel
+
+@{
+    ViewBag.Title = "Edit Genre";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-warning text-white">
+                    <h4 class="mb-0">Edit Genre</h4>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Genres_Edit" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="GenreId" />
+
+                        <div class="form-group mb-3">
+                            <label asp-for="GenreName" class="form-label">Genre Name</label>
+                            <input asp-for="GenreName" class="form-control" placeholder="Enter new name" />
+                            <span asp-validation-for="GenreName" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-success">Save</button>
+                        </div>
+                        <div class="mt-2">
+                            <a asp-action="Genres_Index" class="btn btn-secondary w-100">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

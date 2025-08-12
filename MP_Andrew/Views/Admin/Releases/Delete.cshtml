@@ -1,0 +1,34 @@
+﻿@model MP_Andrew.Models.ReleaseModel
+
+@{
+    ViewBag.Title = "Delete Release";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card border-danger shadow-sm">
+                <div class="card-header bg-danger text-white">
+                    <h4 class="mb-0">Delete Release</h4>
+                </div>
+                <div class="card-body">
+                    <p class="alert alert-danger">Are you sure you want to delete this release?</p>
+                    <dl class="row">
+                        <dt class="col-sm-3">ID</dt>
+                        <dd class="col-sm-9">@Model.ReleaseId</dd>
+                        <dt class="col-sm-3">Title</dt>
+                        <dd class="col-sm-9">@Model.ReleaseTitle</dd>
+                    </dl>
+                    <form asp-action="Releases_Delete" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" asp-for="ReleaseId" />
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-danger">Delete</button>
+                            <a asp-action="Releases_Index" class="btn btn-secondary">Back</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
